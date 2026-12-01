@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeshVerse News - সর্বশেষ খবর</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="m"><div class="wrap bar">
+  <button class="ibtn hb" id="mb" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="drawer">☰</button>
+  <a href="#" aria-label="DeshVerse News হোম"><img src="logo.png" alt="DeshVerse"></a>
+  <div class="s"><a href="#">হোম</a><a href="#">খবর</a><a href="#">খেলা</a><a href="#">ভিডিও</a><a href="#">আবহাওয়া</a></div>
+  <div class="act"><input type="search" placeholder="খুঁজুন" aria-label="খুঁজুন"><button class="ibtn tg" id="tg" aria-pressed="false" aria-label="থিম পরিবর্তন করুন">☾ <span>ডার্ক</span></button></div>
+</div></header>
+<div class="brk" role="region" aria-label="ব্রেকিং নিউজ"><b>ব্রেকিং নিউজ</b><div class="run"><div></div></div></div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="মেনু">
+  <div class="dh"><span>মেনু</span><button class="ibtn hb" id="mc" aria-label="মেনু বন্ধ করুন">✕</button></div>
+  <a href="#live" style="color:#e60000">● লাইভ টিভি</a><a href="#">প্রচ্ছদ</a><a href="#bd">বাংলাদেশ</a><a href="#">রাজনীতি</a><a href="#world">বিশ্ব</a><a href="#">অর্থনীতি</a><a href="#sports">খেলা</a><a href="#">প্রযুক্তি</a><a href="#">বিনোদন</a><a href="#">মতামত</a><a href="#vid">ভিডিও</a>
+  <div class="sm"><a href="#">আবহাওয়া</a><a href="#">আমাদের কথা</a><a href="#">যোগাযোগ</a><a href="#">বিজ্ঞাপন</a></div>
+</aside>
+<nav class="subnav" aria-label="বিভাগ"><div class="wrap">
+  <a class="on" href="#">প্রচ্ছদ</a><a href="#bd">বাংলাদেশ</a><a href="#">রাজনীতি</a><a href="#world">বিশ্ব</a><a href="#">অর্থনীতি</a><a href="#sports">খেলা</a><a href="#">প্রযুক্তি</a><a href="#">বিনোদন</a><a href="#">মতামত</a><a href="#vid">ভিডিও</a>
+</div></nav>
+<div class="soc"><div class="wrap">
+  <a class="livebtn" href="#live"><i></i>লাইভ টিভি</a>
+  <div class="fol"><span>ফলো করুন</span>
+    <a class="si fb" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox='0 0 24 24' width='18' height='18' fill='currentColor'><path d='M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z'/></svg></a>
+    <a class="si ig" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox='0 0 24 24' width='18' height='18'><rect x='3' y='3' width='18' height='18' rx='5' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='12' cy='12' r='4' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='17.5' cy='6.5' r='1.2' fill='currentColor'/></svg></a>
+    <a class="si yt" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox='0 0 24 24' width='20' height='20' fill='currentColor'><path fill-rule='evenodd' d='M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z'/></svg></a>
+  </div>
+</div></div>
+<div class="titlebar"><div class="wrap"><h1>DeshVerse News</h1><span id="date">বাংলাদেশ ও বিশ্বের সর্বশেষ খবর</span><span class="clock" id="clock" aria-label="বর্তমান সময়"></span></div></div>
+
+<main class="wrap" id="home">
+  <section class="top" id="h-top" aria-label="প্রধান খবর"></section>
+  <section class="sec" id="h-bd" hidden></section>
+  <section class="sec split" id="h-world" hidden></section>
+  <section class="sec" id="h-sports" hidden></section>
+</main>
+<main class="wrap" id="view" hidden></main>
+<section class="vid" id="vid"><div class="wrap">
+  <h2>ভিডিও</h2>
+  <div class="g4" id="h-vid"></div>
+</div></section>
+
+<section class="nl"><div class="wrap">
+  <div><h2>প্রতিদিনের শিরোনাম ইমেইলে পান</h2><p>সকালের সেরা খবর সরাসরি আপনার ইনবক্সে।</p></div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='সাবস্ক্রাইব হয়েছে'"><input type="email" required placeholder="আপনার ইমেইল" aria-label="ইমেইল"><button>সাবস্ক্রাইব করুন</button></form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h3>খবর</h3><a href="#">বাংলাদেশ</a><a href="#">বিশ্ব</a><a href="#">অর্থনীতি</a><a href="#">রাজনীতি</a></div>
+    <div><h3>আরও</h3><a href="#">খেলা</a><a href="#">বিনোদন</a><a href="#">প্রযুক্তি</a><a href="#">ভিডিও</a></div>
+    <div><h3>DeshVerse News</h3><a href="#">আমাদের কথা</a><a href="#">যোগাযোগ</a><a href="#">বিজ্ঞাপন</a><a href="#">কর্মসংস্থান</a></div>
+    <div><h3>নীতিমালা</h3><a href="#">গোপনীয়তা নীতি</a><a href="#">ব্যবহারের শর্ত</a><a href="#">সম্পাদকীয় নীতি</a><a href="admin.html">অ্যাডমিন</a></div>
+  </div>
+  <div class="c">© 2026 DeshVerse News। সর্বস্বত্ব সংরক্ষিত।</div>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>

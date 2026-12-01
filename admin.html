@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>অ্যাডমিন | DeshVerse News</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Arial,"Hind Siliguri",sans-serif;background:#f1f1f1;color:#141414;line-height:1.5}
+.top{background:#fff;border-bottom:4px solid #e60000;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:42px}.top h1{font-size:19px;margin:0}.top .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.box{background:#fff;border:1px solid #d6d6d6;padding:18px;margin-bottom:18px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=password],select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid #bbb;background:#fff;color:#141414}
+textarea{resize:vertical}
+.btn{font:inherit;font-weight:700;border:0;padding:9px 18px;cursor:pointer;background:#141414;color:#fff;text-decoration:none;display:inline-block}
+.red{background:#e60000}.gray{background:#e6e6e6;color:#141414}.del{background:#fff;color:#b00020;border:1px solid #b00020}
+.btn:hover{opacity:.88}
+.chk{display:inline-flex;gap:8px;align-items:center;font-weight:600;margin:12px 20px 0 0}
+.chk input{width:18px;height:18px}
+.prev{max-width:320px;aspect-ratio:16/9;background:#ddd;margin-top:8px;display:block;object-fit:cover}
+.row{display:flex;gap:14px;padding:12px 0;border-top:1px solid #e3e3e3;align-items:center}
+.row img,.row .ph{width:120px;aspect-ratio:16/9;object-fit:cover;background:#ddd;flex:none}
+.row b{display:block;line-height:1.35}.row small{color:#5a5a5a}
+.row .acts{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+.badge{background:#e60000;color:#fff;font-size:12px;padding:0 6px;margin-left:6px}
+.badge.b2{background:#0b4fa8}
+.prog{height:10px;background:#ddd;margin-top:8px}.prog i{display:block;height:100%;width:0;background:#e60000}
+.msg{padding:10px 14px;margin-bottom:14px;background:#e8f5e9;border:1px solid #2e7d32}
+.msg.err{background:#fdecea;border-color:#b00020}
+.login{max-width:380px;margin:60px auto}
+[hidden]{display:none!important}
+@media (max-width:640px){.row{flex-wrap:wrap}.row .acts{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt="DeshVerse"><h1>অ্যাডমিন প্যানেল</h1>
+  <div class="sp" id="topbtns" hidden><a class="btn gray" href="index.html" target="_blank">সাইট দেখুন</a><button class="btn gray" id="out">লগ আউট</button></div></div>
+
+<div class="login box" id="loginbox" hidden>
+  <h2 style="margin-top:0">লগইন</h2>
+  <div class="msg err" id="lerr" hidden></div>
+  <label for="pw">পাসওয়ার্ড</label>
+  <input type="password" id="pw" autocomplete="current-password">
+  <p><button class="btn red" id="lbtn">লগইন করুন</button></p>
+</div>
+
+<div class="wrap" id="panel" hidden>
+  <div class="msg" id="msg" hidden></div>
+  <div class="box">
+    <h2 style="margin-top:0" id="ftitle">নতুন খবর যোগ করুন</h2>
+    <label for="cat">বিভাগ</label><select id="cat"></select>
+    <label for="title">শিরোনাম</label><input type="text" id="title" maxlength="300">
+    <label for="summary">সারসংক্ষেপ (এক-দুই লাইন)</label><textarea id="summary" rows="2" maxlength="600"></textarea>
+    <label for="body">বিস্তারিত খবর (নতুন অনুচ্ছেদের জন্য একটা ফাঁকা লাইন দিন)</label><textarea id="body" rows="9"></textarea>
+    <label for="file">ছবি</label>
+    <input type="file" id="file" accept="image/*">
+    <img class="prev" id="prev" alt="" hidden>
+    <p><button class="btn gray" id="rmimg" hidden>ছবি সরান</button></p>
+    <label for="vfile">ভিডিও (MP4 / WebM, সর্বোচ্চ ৫০০ MB)</label>
+    <input type="file" id="vfile" accept="video/mp4,video/webm,video/ogg">
+    <label for="vurl" style="font-weight:400">অথবা YouTube লিংক বসান</label>
+    <input type="text" id="vurl" placeholder="https://www.youtube.com/watch?v=...">
+    <p id="vcur" style="margin:8px 0 0"></p>
+    <div class="prog" id="prog" hidden><i id="progi"></i></div>
+    <p><button class="btn gray" id="rmvid" hidden>ভিডিও সরান</button></p>
+    <label class="chk"><input type="checkbox" id="featured"> প্রধান খবর (হোম পেজের বড় খবর)</label>
+    <label class="chk"><input type="checkbox" id="breaking"> ব্রেকিং নিউজ</label>
+    <p style="margin-top:18px"><button class="btn red" id="save">সেভ করুন</button> <button class="btn gray" id="cancel" hidden>বাতিল</button></p>
+  </div>
+  <div class="box"><h2 style="margin-top:0">সব খবর</h2><input type="text" id="find" placeholder="শিরোনাম লিখে খুঁজুন"><div id="list"></div></div>
+</div>
+
+<script>
+var CATS={bd:'বাংলাদেশ',politics:'রাজনীতি',world:'বিশ্ব',economy:'অর্থনীতি',sports:'খেলা',tech:'প্রযুক্তি',ent:'বিনোদন',opinion:'মতামত',video:'ভিডিও',weather:'আবহাওয়া'};
+var $=function(i){return document.getElementById(i)},S=[],editId=null,imgData=null,rmImg=false,videoVal='',vFile=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function ago(ts){var m=Math.floor((Date.now()/1000-ts)/60);if(m<1)return 'এইমাত্র';if(m<60)return bn(m)+' মিনিট আগে';var h=Math.floor(m/60);if(h<24)return bn(h)+' ঘণ্টা আগে';var d=Math.floor(h/24);return d<30?bn(d)+' দিন আগে':new Date(ts*1000).toLocaleDateString('bn-BD')}
+function api(method,url,data){return fetch(url,{method:method,headers:{'Content-Type':'application/json'},credentials:'same-origin',body:data?JSON.stringify(data):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'সমস্যা হয়েছে');return j})})}
+function note(t,err){var m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'');m.hidden=false;window.scrollTo(0,0);setTimeout(function(){m.hidden=true},4000)}
+$('cat').innerHTML=Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k]+'</option>'}).join('');
+function gate(ok){$('loginbox').hidden=ok;$('panel').hidden=!ok;$('topbtns').hidden=!ok;if(ok)loadList()}
+api('GET','/api/me').then(function(r){gate(r.admin)}).catch(function(){gate(false);$('lerr').textContent='সার্ভার চালু নেই। python server.py চালান।';$('lerr').hidden=false});
+function login(){api('POST','/api/login',{password:$('pw').value}).then(function(){$('pw').value='';gate(true)}).catch(function(e){$('lerr').textContent=e.message;$('lerr').hidden=false})}
+$('lbtn').onclick=login;$('pw').onkeydown=function(e){if(e.key==='Enter')login()};
+$('out').onclick=function(){api('POST','/api/logout').then(function(){gate(false)})};
+function loadList(){api('GET','/api/stories').then(function(d){S=d;drawList()})}
+function drawList(){var f=$('find').value.trim(),l=S.filter(function(a){return !f||a.title.indexOf(f)>-1});
+$('list').innerHTML=l.map(function(a){return '<div class="row">'+(a.image?'<img src="'+esc(a.image)+'" alt="">':'<span class="ph"></span>')+'<div><b>'+esc(a.title)+(a.featured?'<span class="badge">প্রধান</span>':'')+(a.breaking?'<span class="badge b2">ব্রেকিং</span>':'')+(a.video?'<span class="badge b2">ভিডিও</span>':'')+'</b><small>'+CATS[a.cat]+' · '+ago(a.created_at)+' · '+bn(a.views)+' বার পড়া</small></div><div class="acts"><button class="btn gray" data-e="'+a.id+'">এডিট</button><button class="btn del" data-d="'+a.id+'">মুছুন</button></div></div>'}).join('')||'<p>কোনো খবর নেই।</p>'}
+$('find').oninput=drawList;
+function reset(){editId=null;imgData=null;rmImg=false;['title','summary','body'].forEach(function(i){$(i).value=''});$('cat').selectedIndex=0;$('featured').checked=false;$('breaking').checked=false;$('file').value='';$('prev').hidden=true;$('rmimg').hidden=true;$('cancel').hidden=true;$('ftitle').textContent='নতুন খবর যোগ করুন';videoVal='';vFile=null;$('vfile').value='';$('vurl').value='';$('prog').hidden=true;vshow()}
+function vshow(){var c=$('vcur');if(vFile)c.textContent='নতুন ভিডিও: '+vFile.name;else if(videoVal&&!/^http/.test(videoVal))c.innerHTML='আপলোড করা ভিডিও আছে: <a href="'+esc(videoVal)+'" target="_blank">দেখুন</a>';else if(videoVal)c.textContent='YouTube লিংক সেট আছে';else c.textContent='';$('rmvid').hidden=!(vFile||videoVal)}
+$('vfile').onchange=function(){var f=this.files[0];if(!f)return;vFile=f;$('vurl').value='';vshow()};
+$('vurl').oninput=function(){vFile=null;$('vfile').value='';videoVal=this.value.trim();vshow()};
+$('rmvid').onclick=function(e){e.preventDefault();vFile=null;videoVal='';$('vfile').value='';$('vurl').value='';vshow()};
+function upVideo(f){return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open('POST','/api/upload-video');x.setRequestHeader('Content-Type',f.type);x.upload.onprogress=function(e){if(e.lengthComputable){$('prog').hidden=false;$('progi').style.width=Math.round(e.loaded/e.total*100)+'%'}};x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200)res(j.path);else rej(new Error(j.error||'ভিডিও আপলোড হয়নি'))};x.onerror=function(){rej(new Error('ভিডিও আপলোড হয়নি'))};x.send(f)})}
+$('cancel').onclick=reset;
+$('rmimg').onclick=function(e){e.preventDefault();imgData=null;rmImg=true;$('file').value='';$('prev').hidden=true;$('rmimg').hidden=true};
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var w=Math.min(1280,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);imgData=c.toDataURL('image/jpeg',.82);rmImg=false;$('prev').src=imgData;$('prev').hidden=false;$('rmimg').hidden=false};im.src=r.result};r.readAsDataURL(f)};
+$('save').onclick=function(){var d={cat:$('cat').value,title:$('title').value,summary:$('summary').value,body:$('body').value,featured:$('featured').checked,breaking:$('breaking').checked};
+if(imgData)d.image_data=imgData;if(rmImg)d.remove_image=true;
+var btn=$('save');btn.disabled=true;
+var pre=vFile?upVideo(vFile).then(function(p){d.video=p}):Promise.resolve().then(function(){d.video=videoVal});
+pre.then(function(){return editId?api('PUT','/api/stories/'+editId,d):api('POST','/api/stories',d)}).then(function(){note(editId?'খবর আপডেট হয়েছে':'নতুন খবর যোগ হয়েছে');reset();loadList()}).catch(function(e){note(e.message,true)}).then(function(){btn.disabled=false;$('prog').hidden=true})};
+$('list').onclick=function(e){var t=e.target,id=t.getAttribute('data-e')||t.getAttribute('data-d');if(!id)return;
+if(t.hasAttribute('data-d')){if(confirm('এই খবর মুছে ফেলবেন?'))api('DELETE','/api/stories/'+id).then(function(){note('খবর মোছা হয়েছে');loadList()}).catch(function(x){note(x.message,true)});return}
+api('GET','/api/stories/'+id).then(function(a){editId=a.id;imgData=null;rmImg=false;$('cat').value=a.cat;$('title').value=a.title;$('summary').value=a.summary;$('body').value=a.body;$('featured').checked=!!a.featured;$('breaking').checked=!!a.breaking;$('file').value='';videoVal=a.video||'';vFile=null;$('vfile').value='';$('vurl').value=/^http/.test(videoVal)?videoVal:'';vshow();if(a.image){$('prev').src=a.image;$('prev').hidden=false;$('rmimg').hidden=false}else{$('prev').hidden=true;$('rmimg').hidden=true}$('cancel').hidden=false;$('ftitle').textContent='খবর এডিট করুন';window.scrollTo(0,0)})};
+</script>
+</body>
+</html>
